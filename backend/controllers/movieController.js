@@ -5,9 +5,7 @@ dotenv.config();
 const TMDB_BASE = 'https://api.themoviedb.org/3';
 const API_KEY = process.env.TMDB_API_KEY;
 
-// @route   GET /api/movies/trending
-// @desc    Get trending movies this week
-// @access  Public
+
 const getTrending = async (req, res) => {
   try {
     const { data } = await axios.get(
@@ -20,9 +18,6 @@ const getTrending = async (req, res) => {
   }
 };
 
-// @route   GET /api/movies/popular
-// @desc    Get popular movies (paginated)
-// @access  Public
 const getPopular = async (req, res) => {
   try {
     const { page = 1 } = req.query;
@@ -36,9 +31,6 @@ const getPopular = async (req, res) => {
   }
 };
 
-// @route   GET /api/movies/toprated
-// @desc    Get top rated movies
-// @access  Public
 const getTopRated = async (req, res) => {
   try {
     const { page = 1 } = req.query;
@@ -52,9 +44,7 @@ const getTopRated = async (req, res) => {
   }
 };
 
-// @route   GET /api/movies/upcoming
-// @desc    Get upcoming movies
-// @access  Public
+
 const getUpcoming = async (req, res) => {
   try {
     const { page = 1 } = req.query;
@@ -68,9 +58,7 @@ const getUpcoming = async (req, res) => {
   }
 };
 
-// @route   GET /api/movies/search?query=batman&page=1
-// @desc    Search movies by name
-// @access  Public
+
 const searchMovies = async (req, res) => {
   const { query, page = 1 } = req.query;
 
@@ -89,9 +77,7 @@ const searchMovies = async (req, res) => {
   }
 };
 
-// @route   GET /api/movies/:id
-// @desc    Get full movie details + cast + trailer
-// @access  Public
+
 const getMovieDetails = async (req, res) => {
   const { id } = req.params;
 

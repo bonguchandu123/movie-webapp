@@ -21,13 +21,13 @@ const register = async (req, res) => {
     return res.status(400).json({ message: '❌ Invalid email format' });
   }
 
-  // Validate password length
+
   if (password.length < 6) {
     return res.status(400).json({ message: '❌ Password must be at least 6 characters' });
   }
 
   try {
-    // Check if email already exists in Railway MySQL
+
     const [existingUser] = await pool.query(
       'SELECT id FROM users WHERE email = ? OR username = ?',
       [email, username]
@@ -37,11 +37,10 @@ const register = async (req, res) => {
       return res.status(409).json({ message: '❌ Email or username already exists' });
     }
 
-    // Hash password
+ 
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
-    // Insert new user into Railway MySQL
     const [result] = await pool.query(
       'INSERT INTO users (username, email, password) VALUES (?, ?, ?)',
       [username, email, hashedPassword]
